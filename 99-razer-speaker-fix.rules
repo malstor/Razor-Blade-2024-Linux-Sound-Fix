@@ -1,0 +1,3 @@
+# Re-apply Razer Blade Realtek speaker verbs whenever a sound card is added.
+# Covers boot (cards register via udev), USB audio hotplug, and dock connect.
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card[0-9]*", RUN+="/usr/bin/systemctl --no-block restart razer-speaker-fix.service"
